@@ -5,13 +5,17 @@ use std::process::Command;
 
 fn main() {
     print!("Enter a link: ");
-    io::stdout().flush();
+    io::stdout().flush().unwrap();
 
     // let mut paths = HashMaps::new();
+    // let mut path = String::from("~\\Downloads");
 
-    let mut path = "C:\\Users\\Juan\\Downloads".to_string() if cfg!(target_os = "windows") else {
-        path = "~/Downloads";
-    }
+    // if cfg!(target_os = "windows") {
+    //     path = "C:\\Users\\Juan\\Downloads".to_string();
+    // }
+    // else {
+    //     path = "~/Downloads".to_string();
+    // }
 
     // paths.insert("windows".to_string(),"C:\\Users\\Juan\\Downloads".to_string())
     // paths.insert("linux".to_string(),"~/Downloads".to_string())
@@ -22,10 +26,9 @@ fn main() {
     
     let phrase = phrase.trim();
 
-    let mut output = Command::new("yt-dlp")
-        .arg("-P")
+    let output = Command::new("yt-dlp")
         .arg(&phrase)
-        .current_dir()
+        .current_dir(".")
         .status()
         .unwrap();
 
@@ -35,5 +38,5 @@ fn main() {
 
     let mut confirmation = String::new();
 
-    io::stdin().read_line(&mut confirmation);
+    io::stdin().read_line(&mut confirmation).unwrap();
 }
